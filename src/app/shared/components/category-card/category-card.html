@@ -1,0 +1,28 @@
+<a
+  class="category-card"
+  [routerLink]="['/products']"
+  [queryParams]="{ categoryId: category().id }"
+>
+  <div class="category-card__image">
+    <img
+      [src]="category().imageUrl"
+      [alt]="category().name"
+      loading="lazy"
+    />
+  </div>
+
+  <div class="category-card__content">
+    <h3 class="category-card__title">
+      {{ category().name }}
+    </h3>
+
+    <span class="category-card__count">
+      {{ category().productCount }}
+      {{ category().productCount === 1 ? 'product' : 'products' }}
+    </span>
+  </div>
+
+  <span class="category-card__arrow" aria-hidden="true">
+    →
+  </span>
+</a>

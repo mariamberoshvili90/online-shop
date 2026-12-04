@@ -1,0 +1,233 @@
+
+@use '../../../../styles/abstracts/variables' as vars;
+@use '../../../../styles/abstracts/mixins' as mixins;
+
+:host {
+  display: block;
+  min-width: 0;
+  height: 100%;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+
+  background-color: vars.$white;
+  border: 1px solid vars.$border-color;
+  border-radius: vars.$radius-lg;
+
+  transition:
+    transform vars.$transition,
+    border-color vars.$transition,
+    box-shadow vars.$transition;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: vars.$success-color;
+    box-shadow: vars.$shadow-md;
+
+    .product-image img {
+      transform: scale(1.05);
+    }
+
+    .details-link {
+      background-color: vars.$success-color;
+      color: vars.$white;
+    }
+  }
+}
+
+// Product image
+.product-image {
+  position: relative;
+
+  @include mixins.flex-center;
+
+  overflow: hidden;
+  aspect-ratio: 1.25 / 1;
+
+  background-color: vars.$background-color;
+
+  img {
+    width: 100%;
+    height: 100%;
+    padding: vars.$spacing-md;
+
+    object-fit: contain;
+
+    transition: transform 0.35s ease;
+  }
+}
+
+// Stock badge
+.stock-badge {
+  position: absolute;
+  top: vars.$spacing-sm;
+  left: vars.$spacing-sm;
+
+  padding: 4px 8px;
+
+  border-radius: vars.$radius-sm;
+
+  background-color: vars.$background-color;
+  color: vars.$success-color;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  &.out-of-stock {
+    background-color: vars.$white;
+    color: vars.$danger-color;
+  }
+}
+
+// Product information
+.product-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  padding: vars.$spacing-md;
+}
+
+// Brand and rating
+.product-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: vars.$spacing-sm;
+
+  margin-bottom: vars.$spacing-sm;
+}
+
+.brand {
+  overflow: hidden;
+
+  color: vars.$text-muted;
+  font-size: 10px;
+  font-weight: 600;
+
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+
+  flex-shrink: 0;
+
+  color: vars.$text-muted;
+  font-size: 11px;
+
+  span {
+    color: #e5ad43;
+  }
+}
+
+// Product name
+.product-name {
+  display: -webkit-box;
+  overflow: hidden;
+
+  min-height: 38px;
+
+  color: vars.$text-color;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+
+  text-decoration: none;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+
+  transition: color vars.$transition;
+
+  &:hover {
+    color: vars.$success-color;
+  }
+}
+
+// Product model
+.product-model {
+  overflow: hidden;
+
+  margin: vars.$spacing-xs 0 vars.$spacing-md;
+
+  color: vars.$text-muted;
+  font-size: 11px;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Price and details button
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: vars.$spacing-sm;
+
+  margin-top: auto;
+  padding-top: vars.$spacing-sm;
+
+  border-top: 1px solid vars.$border-color;
+}
+
+.price {
+  color: vars.$text-color;
+  font-size: vars.$font-size-base;
+  font-weight: 700;
+}
+
+.details-link {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+
+  @include mixins.flex-center;
+
+  border: 1px solid vars.$success-color;
+  border-radius: vars.$radius-sm;
+
+  background-color: vars.$white;
+  color: vars.$success-color;
+
+  font-size: 17px;
+
+  transition:
+    background-color vars.$transition,
+    color vars.$transition;
+
+  &:focus-visible {
+    outline: 2px solid vars.$success-color;
+    outline-offset: 3px;
+  }
+}
+
+// Tablet
+@include mixins.tablet {
+  .product-info {
+    padding: vars.$spacing-sm;
+  }
+}
+
+// Mobile
+@include mixins.mobile {
+  .product-name {
+    font-size: 12px;
+  }
+
+  .price {
+    font-size: vars.$font-size-sm;
+  }
+
+  .product-image img {
+    padding: vars.$spacing-sm;
+  }
+}

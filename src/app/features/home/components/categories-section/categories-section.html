@@ -1,0 +1,71 @@
+<section class="categories-section">
+  <div class="categories-section__container">
+
+    <div class="categories-section__header">
+      <div>
+        <span class="categories-section__eyebrow">
+          Explore our collection
+        </span>
+
+        <h2 class="categories-section__title">
+          Shop by Category
+        </h2>
+
+        <p class="categories-section__description">
+          Browse our wide selection of tech categories
+        </p>
+      </div>
+
+      <a
+        class="categories-section__view-all"
+        routerLink="/products"
+      >
+        View All
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    @if (isLoading()) {
+      <div class="categories-section__grid">
+        @for (item of [1, 2, 3, 4]; track item) {
+          <div class="category-skeleton">
+            <div class="category-skeleton__image"></div>
+
+            <div class="category-skeleton__title"></div>
+
+            <div class="category-skeleton__text"></div>
+          </div>
+        }
+      </div>
+    }
+
+    @else if (errorMessage()) {
+      <div class="categories-section__state">
+        <p>{{ errorMessage() }}</p>
+
+        <button
+          type="button"
+          class="categories-section__retry"
+          (click)="loadCategories()"
+        >
+          Try Again
+        </button>
+      </div>
+    }
+
+    @else if (categories().length === 0) {
+      <div class="categories-section__state">
+        <p>No categories available at the moment.</p>
+      </div>
+    }
+
+    @else {
+      <div class="categories-section__grid">
+        @for (category of categories(); track category.id) {
+          <app-category-card [category]="category" />
+        }
+      </div>
+    }
+
+  </div>
+</section>

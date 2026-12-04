@@ -1,0 +1,23 @@
+@use '../abstracts/variables' as vars;
+
+body {
+  font-family: vars.$font-family;
+  font-size: vars.$font-size-base;
+  line-height: 1.6;
+  color: vars.$text-color;
+  background-color: vars.$background-color;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+p {
+  color: vars.$text-muted;
+}

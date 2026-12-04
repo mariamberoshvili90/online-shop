@@ -1,0 +1,81 @@
+<section class="new-arrivals">
+  <div class="new-arrivals__container">
+
+    <div class="new-arrivals__header">
+      <div>
+        <span class="new-arrivals__eyebrow">
+          Fresh in store
+        </span>
+
+        <h2 class="new-arrivals__title">
+          New Arrivals
+        </h2>
+
+        <p class="new-arrivals__description">
+          The latest additions to our collection
+        </p>
+      </div>
+
+      <a
+        class="new-arrivals__view-all"
+        routerLink="/products"
+      >
+        View All
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    @if (isLoading()) {
+      <div class="new-arrivals__grid">
+        @for (item of [1, 2, 3, 4]; track item) {
+          <div class="product-skeleton">
+            <div class="product-skeleton__image"></div>
+            <div class="product-skeleton__line"></div>
+            <div class="product-skeleton__line product-skeleton__line--short"></div>
+            <div class="product-skeleton__line product-skeleton__line--price"></div>
+          </div>
+        }
+      </div>
+    }
+
+    @else if (errorMessage()) {
+      <div class="new-arrivals__state">
+        <p>{{ errorMessage() }}</p>
+
+        <button
+          type="button"
+          class="new-arrivals__retry"
+          (click)="loadProducts()"
+        >
+          Try Again
+        </button>
+      </div>
+    }
+
+    @else if (products().length === 0) {
+      <div class="new-arrivals__state">
+        <p>No new products available at the moment.</p>
+      </div>
+    }
+
+    @else {
+      <div class="new-arrivals__grid">
+        @for (product of products(); track product.id) {
+          <div class="new-arrival-item">
+
+            <span
+              class="new-arrival-item__badge"
+              [class.new-arrival-item__badge--sold-out]="product.stock <= 0"
+            >
+              {{ product.stock <= 0 ? 'Sold Out' : 'New' }}
+            </span>
+
+            <app-product-card [product]="product" />
+
+          </div>
+        }
+      </div>
+    }
+
+  </div>
+</section>

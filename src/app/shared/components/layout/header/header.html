@@ -1,0 +1,100 @@
+<header class="header">
+  <div class="header__container">
+    <!-- Logo -->
+    <a class="logo" routerLink="/" aria-label="STEP TECH - Home" (click)="closeMenus()">
+      <span class="logo__icon">ST</span>
+      <span class="logo__text">STEP TECH</span>
+    </a>
+
+    <!-- Navigation -->
+    <nav
+      class="navigation"
+      [class.navigation--open]="isMobileMenuOpen()"
+      aria-label="Main navigation"
+    >
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeMenus()"
+      >
+        Home
+      </a>
+
+      <a routerLink="/products" routerLinkActive="active" (click)="closeMenus()"> Shop </a>
+
+      <!-- Categories Dropdown -->
+      <div class="categories">
+        <button
+          class="categories__trigger"
+          type="button"
+          [attr.aria-expanded]="isCategoriesOpen()"
+          (click)="toggleCategories()"
+        >
+          Categories
+
+          <span class="categories__arrow" [class.categories__arrow--open]="isCategoriesOpen()">
+            ▾
+          </span>
+        </button>
+
+        @if (isCategoriesOpen()) {
+          <div class="categories__dropdown">
+            @if (isLoadingCategories()) {
+              <p class="categories__message">Loading categories...</p>
+            }
+
+            @if (categoryError(); as error) {
+              <p class="categories__message categories__message--error">
+                {{ error }}
+              </p>
+            }
+
+            @for (category of categories(); track category.id) {
+              <button type="button" class="categories__item" (click)="openCategory(category.id)">
+                <span>{{ category.name }}</span>
+                <span class="categories__count">
+                  {{ category.productCount }}
+                </span>
+              </button>
+            }
+
+            @if (!isLoadingCategories() && !categoryError() && categories().length === 0) {
+              <p class="categories__message">No categories found.</p>
+            }
+          </div>
+        }
+      </div>
+    </nav>
+
+    <!-- Search -->
+    <form class="search" (submit)="onSearch($event, searchInput.value)">
+      <span class="search__icon" aria-hidden="true"></span>
+
+      <input
+        #searchInput
+        type="search"
+        placeholder="Search products..."
+        aria-label="Search products"
+      />
+
+      <button type="submit" aria-label="Search">Search</button>
+    </form>
+
+    <!-- Sign In -->
+    <a class="sign-in" routerLink="/auth/login" (click)="closeMenus()"> Sign In </a>
+
+    <!-- Mobile Menu Button -->
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="isMobileMenuOpen()"
+      aria-label="Toggle navigation menu"
+      (click)="toggleMobileMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>

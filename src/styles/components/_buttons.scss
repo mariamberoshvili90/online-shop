@@ -1,0 +1,44 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mixins;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: vars.$spacing-sm;
+
+  padding: 12px 24px;
+  border: none;
+  border-radius: vars.$radius-md;
+
+  font-size: vars.$font-size-base;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: vars.$transition;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.btn-primary {
+  @include mixins.button-style(vars.$primary-color);
+
+  &:hover:not(:disabled) {
+    background-color: vars.$primary-dark;
+  }
+}
+
+.btn-secondary {
+  @include mixins.button-style(
+    vars.$secondary-color
+  );
+}
+
+.btn-danger {
+  @include mixins.button-style(
+    vars.$danger-color
+  );
+}

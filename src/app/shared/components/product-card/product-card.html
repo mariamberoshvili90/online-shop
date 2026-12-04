@@ -1,0 +1,55 @@
+
+<article class="product-card">
+
+  <a
+    class="product-image"
+    [routerLink]="['/product', product().id]"
+    [attr.aria-label]="'View ' + product().name"
+  >
+    <img
+      [src]="product().imageUrl"
+      [alt]="product().name"
+      loading="lazy"
+    />
+
+   
+  </a>
+
+  <div class="product-info">
+
+    <div class="product-meta">
+      <span class="brand">{{ product().brand }}</span>
+
+      <span class="rating">
+        <span aria-hidden="true">★</span>
+        {{ product().rating | number: '1.1-1' }}
+      </span>
+    </div>
+
+    <a
+      class="product-name"
+      [routerLink]="['/product', product().id]"
+    >
+      {{ product().name }}
+    </a>
+
+    <p class="product-model">
+      {{ product().model }}
+    </p>
+
+    <div class="product-footer">
+      <span class="price">
+        {{ product().price | currency:'USD':'symbol':'1.2-2' }}
+      </span>
+
+      <a
+        class="details-link"
+        [routerLink]="['/product', product().id]"
+        [attr.aria-label]="'View details for ' + product().name"
+      >
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+  </div>
+</article>

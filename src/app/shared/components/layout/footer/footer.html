@@ -1,0 +1,44 @@
+<footer class="footer">
+  <div class="footer__container">
+    <div class="footer__main">
+      <a routerLink="/" class="footer__logo">
+        <span class="footer__logo-icon">ST</span>
+        <span>STEP TECH</span>
+      </a>
+
+      <p>
+        Discover the latest technology and find the right products
+        for your everyday needs.
+      </p>
+    </div>
+
+    <div class="footer__column">
+      <h3>Quick Links</h3>
+      <a routerLink="/">Home</a>
+      <a routerLink="/products">Shop</a>
+      <a routerLink="/auth/login">Sign In</a>
+      <a routerLink="/auth/register">Create Account</a>
+    </div>
+
+    <div class="footer__column">
+      <h3>Categories</h3>
+      <a routerLink="/products" [queryParams]="{ categoryId: 1 }">Laptops</a>
+      <a routerLink="/products" [queryParams]="{ categoryId: 2 }">Smartphones</a>
+      <a routerLink="/products" [queryParams]="{ categoryId: 3 }">Monitors</a>
+      <a routerLink="/products" [queryParams]="{ categoryId: 5 }">Headphones & Audio</a>
+    </div>
+
+    <div class="footer__column">
+      <h3>Contact</h3>
+      <a href="https://ge.itstep.org" target="_blank" rel="noopener noreferrer">
+        IT STEP Academy
+      </a>
+      <a href="mailto:info@ge.itstep.org">Email Us</a>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <p>© {{ currentYear }} STEP TECH. All rights reserved.</p>
+    <span>Technology for everyone.</span>
+  </div>
+</footer>

@@ -1,0 +1,42 @@
+<section class="featured-products">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-heading">
+        <h2>Featured Products</h2>
+        <p>Discover our most popular products, selected just for you.</p>
+      </div>
+
+      <a routerLink="/products" class="view-all">
+        View All
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    @if (isLoading()) {
+      <div class="products-grid">
+        @for (item of [1, 2, 3, 4]; track item) {
+          <div class="product-skeleton"></div>
+        }
+      </div>
+
+    } @else if (errorMessage()) {
+      <div class="state-message error-state">
+        <p>{{ errorMessage() }}</p>
+
+        <button type="button" (click)="loadFeaturedProducts()">Try Again</button>
+      </div>
+
+    } @else if (products().length) {
+      <div class="products-grid">
+        @for (product of products(); track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+
+    } @else {
+      <div class="state-message">
+        <p>No featured products available right now.</p>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,79 @@
+@use '../../../../styles/abstracts/variables' as vars;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.category-card {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  padding: 10px;
+  background-color: vars.$white;
+  border: 1px solid vars.$border-color;
+  border-radius: vars.$radius-lg;
+  text-decoration: none;
+  color: vars.$text-color;
+  transition: vars.$transition;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: vars.$success-color;
+    box-shadow: vars.$shadow-md;
+
+    .category-card__image img {
+      transform: scale(1.05);
+    }
+
+    .category-card__arrow {
+      color: vars.$success-color;
+      transform: translateX(3px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid vars.$success-color;
+    outline-offset: 3px;
+  }
+
+  &__image {
+    overflow: hidden;
+    aspect-ratio: 1.6;
+    border-radius: vars.$radius-md;
+    background-color: vars.$background-color;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+  }
+
+  &__content {
+    padding: 12px 4px 4px;
+  }
+
+  &__title {
+    margin: 0 0 5px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  &__count {
+    color: vars.$text-muted;
+    font-size: 0.78rem;
+  }
+
+  &__arrow {
+    position: absolute;
+    right: 14px;
+    bottom: 15px;
+    color: vars.$text-muted;
+    transition: vars.$transition;
+  }
+}
